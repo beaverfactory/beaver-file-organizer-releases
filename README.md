@@ -8,27 +8,43 @@ Mac에서 여러 파일의 이름을 한 번에 바꾸고 날짜·확장자·유
 
 ## 다운로드
 
-**[비버 파일정리 0.2.2 다운로드 · DMG, 6.05 MB](https://github.com/beaverfactory/beaver-file-organizer-releases/releases/download/v0.2.2/BeaverFileOrganizer-0.2.2-arm64.dmg)**  
-[릴리스 정보](https://github.com/beaverfactory/beaver-file-organizer-releases/releases/tag/v0.2.2) · macOS 15 이상 · Apple Silicon 전용
+**[비버 파일정리 0.2.2](https://github.com/beaverfactory/beaver-file-organizer-releases/releases/tag/v0.2.2) · macOS 15 이상**
 
-이 버전은 로컬 임시 서명 빌드입니다. Apple Developer ID 서명과 공증을 받지 않아 macOS가 실행을 차단할 수 있습니다.
+Apple 메뉴의 [‘이 Mac에 관하여’](https://support.apple.com/ko-kr/116943)에서 ‘칩’에 Apple이 표시되면 Apple Silicon용을, ‘프로세서’에 Intel이 표시되면 Intel Mac용을 받으세요.
+
+| Mac 종류 | 설치 파일 | SHA-256 확인용 파일 |
+| --- | --- | --- |
+| Apple Silicon | [arm64 DMG · 6.05 MB](https://github.com/beaverfactory/beaver-file-organizer-releases/releases/download/v0.2.2/BeaverFileOrganizer-0.2.2-arm64.dmg) | [arm64 체크섬](https://github.com/beaverfactory/beaver-file-organizer-releases/releases/download/v0.2.2/BeaverFileOrganizer-0.2.2-arm64.dmg.sha256) |
+| Intel Mac | [x86_64 DMG · 6.08 MB](https://github.com/beaverfactory/beaver-file-organizer-releases/releases/download/v0.2.2/BeaverFileOrganizer-0.2.2-x86_64.dmg) | [x86_64 체크섬](https://github.com/beaverfactory/beaver-file-organizer-releases/releases/download/v0.2.2/BeaverFileOrganizer-0.2.2-x86_64.dmg.sha256) |
+
+**Intel 빌드는 Apple M1의 Rosetta에서 검수했습니다. 실제 Intel Mac 설치와 실행은 확인하지 못했습니다.**
+
+두 빌드는 로컬 임시 서명을 사용합니다. Apple Developer ID 서명과 공증을 받지 않아 Gatekeeper가 실행을 차단할 수 있습니다. [Apple의 앱 실행 안내](https://support.apple.com/ko-kr/102445)
 
 DMG를 열어 ‘비버 파일정리’를 ‘응용 프로그램’ 폴더로 복사하세요. 사용 중인 버전이 있다면 기존 앱을 보존한 뒤 진행하세요.
 
 <details>
 <summary>다운로드 파일의 SHA-256 확인</summary>
 
-터미널에서 파일을 내려받은 폴더로 이동한 뒤 다음 명령을 실행하세요.
+DMG와 해당 체크섬 파일을 같은 폴더에 저장하세요. 터미널에서 그 폴더로 이동한 뒤 받은 파일에 맞는 명령 하나를 실행하세요. 파일명 옆에 `OK`가 표시되면 일치합니다.
+
+**Apple Silicon**
 
 ```sh
-shasum -a 256 BeaverFileOrganizer-0.2.2-arm64.dmg
+shasum -a 256 -c BeaverFileOrganizer-0.2.2-arm64.dmg.sha256
 ```
 
-결과가 아래 값과 일치하는지 확인하세요.
+**Intel Mac**
 
-```text
-c173afdef4068f0171a0dbc0954482cd0d07ee1e51103edf9993cd1c55b56dfb
+```sh
+shasum -a 256 -c BeaverFileOrganizer-0.2.2-x86_64.dmg.sha256
 ```
+
+| DMG | SHA-256 |
+| --- | --- |
+| arm64 | `c173afdef4068f0171a0dbc0954482cd0d07ee1e51103edf9993cd1c55b56dfb` |
+| x86_64 | `999b0ff69bb109faf0699a4f2a2c2976763385708f66cba763342066b508126e` |
+
 </details>
 
 ## 사용 방법
@@ -47,7 +63,7 @@ c173afdef4068f0171a0dbc0954482cd0d07ee1e51103edf9993cd1c55b56dfb
 
 ## 검증 범위
 
-macOS 15.7.1의 Apple Silicon Mac에서 합성 파일로 시험했습니다. 앱과 파일 처리 테스트 62건이 통과했습니다. 테마 전환, 튜토리얼 초기화, 분류 규칙 저장·취소를 실제 앱에서 확인했습니다. 외장 저장소 기능은 격리한 디스크 이미지로 시험했습니다.
+macOS 15.7.1의 Apple M1에서 arm64와 Rosetta의 x86_64를 합성 파일로 시험했습니다. 두 아키텍처에서 앱과 파일 처리 테스트가 각각 62건 통과했습니다. arm64 앱에서 모양 전환, 튜토리얼 초기화, 분류 규칙 저장·취소를 확인했습니다. x86_64 검수용 앱에서는 이름 변경, 확장자별 분류와 두 작업의 복원, 로컬 AI 제안 취소를 확인했습니다. 외장 저장소 기능은 격리한 디스크 이미지로 시험했습니다.
 
 다른 Mac에서의 설치, 물리 외장하드, Finder에서 앱으로 직접 끌어 놓는 동작과 Dock 아이콘의 실제 표시는 이번 검수에서 확인하지 못했습니다.
 
