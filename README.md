@@ -2,6 +2,10 @@
 
 Mac에서 여러 파일의 이름을 한 번에 바꾸고 날짜·확장자·유형별로 정리하는 무료 앱입니다. 변경할 이름과 위치를 미리 확인하고 직접 적용할 수 있습니다.
 
+[![비버 파일정리 시연 영상 보기](./assets/BeaverFileOrganizer-YouTube-thumbnail.jpg)](https://youtu.be/nR2TWKbJdGw)
+
+[한국어 시연 영상 보기 · YouTube](https://youtu.be/nR2TWKbJdGw) · 시연 영상은 0.2.0 개발 검수본이며, 현재 배포 버전은 0.2.2입니다.
+
 ## 다운로드
 
 **[비버 파일정리 0.2.2 다운로드 · DMG, 6.05 MB](https://github.com/beaverfactory/beaver-file-organizer-releases/releases/download/v0.2.2/BeaverFileOrganizer-0.2.2-arm64.dmg)**  
